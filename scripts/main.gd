@@ -643,13 +643,15 @@ func _check_red_tape_dispenser() -> void:
 
 func _on_red_tape_completed(_result: Dictionary) -> void:
 	red_tape_submitted = true
-	player.set_physics_process(true)
+	if player and not is_dialogue_open:
+		player.set_physics_process(true)
 	door_cooldown_until_ms = Time.get_ticks_msec() + 550
 	_request_autosave()
 
 
 func _on_red_tape_cancelled() -> void:
-	player.set_physics_process(true)
+	if player and not is_dialogue_open:
+		player.set_physics_process(true)
 	door_cooldown_until_ms = Time.get_ticks_msec() + 550
 
 
@@ -1051,8 +1053,7 @@ func _process(delta: float) -> void:
 		kim_phone_encounter.process_frame(delta)
 	if red_tape_active and red_tape_encounter:
 		red_tape_encounter.process_frame(delta)
-	else:
-		_check_red_tape_dispenser()
+	_check_red_tape_dispenser()
 	if xi_pre_scene_active and Input.is_action_just_pressed("ui_accept"):
 		xi_pre_scene_encounter.request_skip()
 	if dialogue_manager:
@@ -2050,7 +2051,7 @@ func _on_dialogue_choice_selected(character_id: String, choice: Dictionary) -> v
 
 
 func open_dialogue(character_id: String, scripted_lines: Array = []) -> void:
-	if is_dialogue_open or contamination_active:
+	if is_dialogue_open or contamination_active or red_tape_active:
 		return
 	if character_id == "xi_jinping" and not xi_pre_scene_seen and not xi_pre_scene_active:
 		call_deferred("_start_xi_pre_scene")
@@ -3064,6 +3065,10 @@ func _apply_save_snapshot(snapshot: Dictionary) -> void:
 		else:
 			last_safe_area_id = ""
 	player.global_position = last_safe_world_position
+	red_tape_dispenser_armed = (
+		active_room_id != ""
+		or player.global_position.distance_to(_tile_to_body_position(RED_TAPE_DISPENSER_TILE)) > 80.0
+	)
 	_set_room_presentation(room_manager.is_room_indoor(active_room_id))
 
 	if seen_hidden_bunker_scene:
@@ -3118,6 +3123,7 @@ func _is_autosave_safe() -> bool:
 		and not price_stability_pinball_active
 		and not putin_special_operation_active
 		and not ufo_abduction_active
+		and not red_tape_active
 		and not (administrative_hold and bool(administrative_hold.get("opened")))
 		and not final_mission_awaiting_input
 	)

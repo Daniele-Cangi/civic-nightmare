@@ -5,6 +5,8 @@ signal cancelled
 
 var host: Node
 var active: bool = false
+var closing: bool = false
+var _active_tween: Tween = null
 var tape_layer: CanvasLayer
 var tape_panel: Control
 var tape_title: Label
@@ -101,12 +103,15 @@ func start(owner: Node) -> void:
 
 	tape_panel.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	active = true
-	var fade_in := create_tween()
-	fade_in.tween_property(tape_panel, "modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
+	closing = false
+	_active_tween = create_tween()
+	_active_tween.tween_property(tape_panel, "modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
 	tape_blink_t = 0.0
 	tape_submitted = false
 
 func _on_submit() -> void:
+	if closing:
+		return
 	var entered_name := tape_field_name.text.strip_edges()
 	var entered_reason := tape_field_reason.text.strip_edges()
 	if entered_name == "" or entered_reason == "":
@@ -115,6 +120,7 @@ func _on_submit() -> void:
 		return
 	var result := {"name": entered_name, "reason": entered_reason, "outcome": "recorded"}
 	tape_submitted = true
+	closing = true
 	tape_submit_btn.disabled = true
 	tape_cancel_btn.disabled = true
 	tape_result_label.text = "Recorded: " + entered_name + " — " + entered_reason
@@ -123,21 +129,30 @@ func _on_submit() -> void:
 	_fade_out_panel(0.9)
 
 func _on_cancel() -> void:
+	if closing:
+		return
+	closing = true
+	if tape_submit_btn:
+		tape_submit_btn.disabled = true
+	if tape_cancel_btn:
+		tape_cancel_btn.disabled = true
 	emit_signal("cancelled")
 	_fade_out_panel(0.0)
 
 func stop() -> void:
-	if not tape_layer or not is_instance_valid(tape_layer):
-		active = false
-		return
-	_fade_out_panel(0.0)
+	if _active_tween and _active_tween.is_valid():
+		_active_tween.kill()
+	_active_tween = null
+	_teardown_panel()
 
 func _fade_out_panel(hold_seconds: float) -> void:
-	var tw := create_tween()
+	if _active_tween and _active_tween.is_valid():
+		_active_tween.kill()
+	_active_tween = create_tween()
 	if hold_seconds > 0.0:
-		tw.tween_interval(hold_seconds)
-	tw.tween_property(tape_panel, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_SINE)
-	tw.tween_callback(_teardown_panel)
+		_active_tween.tween_interval(hold_seconds)
+	_active_tween.tween_property(tape_panel, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_SINE)
+	_active_tween.tween_callback(_teardown_panel)
 
 func _teardown_panel() -> void:
 	if tape_layer and is_instance_valid(tape_layer):
@@ -151,6 +166,8 @@ func _teardown_panel() -> void:
 	tape_submit_btn = null
 	tape_cancel_btn = null
 	tape_result_label = null
+	_active_tween = null
+	closing = false
 	active = false
 
 func process_frame(delta: float) -> void:

@@ -4,9 +4,9 @@ const INTERACT_DISTANCE := 55.0
 var interact_cooldown := 0.0
 
 func _process(delta: float) -> void:
-	# Keep cooldown alive while dialogue is open so it only counts down AFTER close
+	# Keep cooldown alive while dialogue or Form 447 is open so it only counts down AFTER close
 	var world = get_tree().current_scene
-	if world and world.get("is_dialogue_open"):
+	if world and (world.get("is_dialogue_open") or world.get("red_tape_active")):
 		interact_cooldown = 1.5
 		return
 
@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 	var player = players[0]
 	var dist: float = global_position.distance_to(player.global_position)
 	if dist < INTERACT_DISTANCE:
-		if world and world.has_method("open_dialogue") and not world.get("is_dialogue_open"):
+		if world and world.has_method("open_dialogue") and not world.get("is_dialogue_open") and not world.get("red_tape_active"):
 			interact()
 
 func interact() -> void:
