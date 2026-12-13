@@ -12,6 +12,7 @@ const CONSENSUS_ENGINE_SCRIPT = preload("res://scripts/encounters/consensus_engi
 const PRICE_STABILITY_PINBALL_SCRIPT = preload("res://scripts/encounters/price_stability_pinball.gd")
 const PUTIN_SPECIAL_OPERATION_SCRIPT = preload("res://scripts/encounters/putin_special_operation.gd")
 const UFO_OBSERVATION_PROBLEM_SCRIPT = preload("res://scripts/encounters/ufo_observation_problem.gd")
+const RED_TAPE_ENCOUNTER_SCRIPT = preload("res://scripts/encounters/red_tape_encounter.gd")
 const XI_PRE_SCENE_SCRIPT = preload("res://scripts/encounters/xi_pre_scene.gd")
 const NEWS_BROADCAST_SEQUENCE_SCRIPT = preload("res://scripts/sequences/news_broadcast_sequence.gd")
 const TOUCH_CONTROL_LAYER_SCRIPT = preload("res://scripts/managers/touch_control_layer.gd")
@@ -86,6 +87,7 @@ func _run() -> void:
 	_test_consensus_engine()
 	_test_price_stability_pinball()
 	_test_putin_special_operation()
+	_test_red_tape_encounter()
 	_test_ufo_observation_problem()
 	_test_authority_facades()
 	_test_authority_interiors()
@@ -117,6 +119,7 @@ func _run() -> void:
 	var ending_sequence: Node = game.get("ending_sequence")
 	var environment_effects: Node = game.get("environment_effects")
 	var world_landmark_builder: Node = game.get("world_landmark_builder")
+	var red_tape_encounter: Node = game.get("red_tape_encounter")
 	var ufo_encounter: Node = game.get("ufo_encounter")
 	var ufo_observation_problem: Node = game.get("ufo_observation_problem")
 	var bezos_drone_encounter: Node = game.get("bezos_drone_encounter")
@@ -205,6 +208,7 @@ func _run() -> void:
 		player_node.global_position = initial_player_position
 		game.call("_update_northern_wall_camera", 0.5)
 		_check(overworld_camera.position.is_zero_approx(), "leaving the northern approach restores the neutral overworld framing")
+	_check(red_tape_encounter != null and not bool(game.get("red_tape_active")), "Form 447 encounter is initialized but dormant in the overworld")
 	_check(ufo_encounter != null, "UFO encounter is initialized")
 	_check(ufo_observation_problem != null, "UFO Observation Problem is initialized behind the overworld encounter")
 	_check(bezos_drone_encounter != null, "Bezos drone encounter is initialized")
@@ -1100,6 +1104,34 @@ func _test_bunker_access_gauntlet() -> void:
 	_check(not bool(gauntlet.get("active")), "surviving the authored interval closes the corridor cleanly")
 	_check(str(gauntlet.get_result().get("outcome", "")) == "access_granted", "bunker corridor emits a semantic access result")
 	gauntlet.queue_free()
+
+
+func _test_red_tape_encounter() -> void:
+	var tape := RED_TAPE_ENCOUNTER_SCRIPT.new()
+	root.add_child(tape)
+	var completed_results: Array = []
+	var cancel_count: Array = []
+	tape.completed.connect(func(result: Dictionary) -> void: completed_results.append(result))
+	tape.cancelled.connect(func() -> void: cancel_count.append(1))
+	tape.start(root)
+	_check(bool(tape.get("active")), "Form 447 starts as an active encounter")
+	_check(bool((tape.get("tape_panel") as Control).visible), "Form 447 panel is visible when the encounter starts")
+	tape.call("_on_submit")
+	_check(not bool(tape.get("tape_submitted")), "Form 447 rejects an empty submission")
+	_check(str((tape.get("tape_result_label") as Label).text).contains("Please fill in all fields"), "Form 447 explains why an empty submission was rejected")
+	(tape.get("tape_field_name") as LineEdit).text = "Ada Citizen"
+	(tape.get("tape_field_reason") as LineEdit).text = "Renewing a permit"
+	tape.call("_on_submit")
+	_check(bool(tape.get("tape_submitted")), "Form 447 records a completed submission")
+	_check(completed_results.size() == 1 and str(completed_results[0].get("name", "")) == "Ada Citizen" and str(completed_results[0].get("outcome", "")) == "recorded", "Form 447 emits the recorded name and outcome once")
+	tape.queue_free()
+	var tape_cancel := RED_TAPE_ENCOUNTER_SCRIPT.new()
+	root.add_child(tape_cancel)
+	tape_cancel.cancelled.connect(func() -> void: cancel_count.append(1))
+	tape_cancel.start(root)
+	tape_cancel.call("_on_cancel")
+	_check(cancel_count.size() == 1 and not bool(tape_cancel.get("tape_submitted")), "Form 447 CANCEL closes without recording a submission")
+	tape_cancel.queue_free()
 
 
 func _test_ufo_observation_problem() -> void:

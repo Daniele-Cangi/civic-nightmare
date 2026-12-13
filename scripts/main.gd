@@ -263,7 +263,8 @@ var red_tape_encounter: Node
 var red_tape_active: bool:
 	get:
 		return bool(red_tape_encounter.get("active")) if red_tape_encounter else false
-	var red_tape_submitted: bool = false
+var red_tape_submitted: bool = false
+var red_tape_dispenser_armed: bool = true
 var final_mission_choice: int = -1
 var final_mission_npc: StaticBody2D
 var final_mission_awaiting_input: bool = false
@@ -310,6 +311,7 @@ const INDOOR_CAMERA_VERTICAL_TRACK_RATIO := 0.48
 const INDOOR_CAMERA_MAX_VERTICAL_OFFSET := 80.0
 const SOUTHERN_ANNEX_GATE_TILE := Vector2i(0, 32)
 const SOUTHERN_ANNEX_WORLD_OFFSET := Vector2(4096.0, 0.0)
+const RED_TAPE_DISPENSER_TILE := Vector2i(2, 1)
 const UFO_TILE := Vector2i(30, -6)
 const UFO_FLOAT_OFFSET := Vector2(0, -24)
 const BEZOS_DRONE_TILE := Vector2i(24, 10)
@@ -520,6 +522,7 @@ func _ready() -> void:
 	)
 	_setup_southern_annex()
 	world_landmark_builder.create_southern_annex_gate(SOUTHERN_ANNEX_GATE_TILE)
+	_setup_red_tape_encounter()
 	_setup_ufo_encounter()
 	_setup_ufo_observation_problem()
 	_setup_bezos_drone_encounter()
@@ -591,6 +594,64 @@ func _setup_ufo_observation_problem() -> void:
 	add_child(ufo_observation_problem)
 	ufo_observation_problem.completed.connect(_on_ufo_observation_problem_completed)
 	ufo_observation_problem.setup(self)
+
+func _setup_red_tape_encounter() -> void:
+	_clear_decor_patch(RED_TAPE_DISPENSER_TILE, 1, 1)
+	red_tape_encounter = RED_TAPE_ENCOUNTER_SCRIPT.new()
+	red_tape_encounter.name = "RedTapeEncounter"
+	add_child(red_tape_encounter)
+	red_tape_encounter.completed.connect(_on_red_tape_completed)
+	red_tape_encounter.cancelled.connect(_on_red_tape_cancelled)
+	var dispenser := Node2D.new()
+	dispenser.name = "RedTapeDispenser"
+	dispenser.position = _tile_to_body_position(RED_TAPE_DISPENSER_TILE)
+	dispenser.z_index = 2
+	entities_layer.add_child(dispenser)
+	var dispenser_body := Polygon2D.new()
+	dispenser_body.color = Color(0.45, 0.05, 0.08)
+	dispenser_body.polygon = PackedVector2Array([
+		Vector2(-11, -18), Vector2(11, -18), Vector2(11, 14), Vector2(-11, 14)
+	])
+	dispenser.add_child(dispenser_body)
+	var dispenser_label := Label.new()
+	dispenser_label.text = "FORM 447"
+	dispenser_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dispenser_label.position = Vector2(-45, -48)
+	dispenser_label.size = Vector2(90, 20)
+	dispenser_label.add_theme_font_size_override("font_size", 12)
+	dispenser_label.add_theme_color_override("font_color", Color(0.95, 0.9, 0.8))
+	dispenser.add_child(dispenser_label)
+
+
+func _check_red_tape_dispenser() -> void:
+	if not player or not red_tape_encounter:
+		return
+	var dispenser_position := _tile_to_body_position(RED_TAPE_DISPENSER_TILE)
+	var distance := player.global_position.distance_to(dispenser_position)
+	if distance > 80.0:
+		red_tape_dispenser_armed = true
+		return
+	if not red_tape_dispenser_armed or distance > 48.0:
+		return
+	if red_tape_active or start_menu_active or active_room_id != "" or is_dialogue_open or is_room_transition or opening_active or ending_active or contamination_active:
+		return
+	red_tape_dispenser_armed = false
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(false)
+	red_tape_encounter.start(self)
+
+
+func _on_red_tape_completed(_result: Dictionary) -> void:
+	red_tape_submitted = true
+	player.set_physics_process(true)
+	door_cooldown_until_ms = Time.get_ticks_msec() + 550
+	_request_autosave()
+
+
+func _on_red_tape_cancelled() -> void:
+	player.set_physics_process(true)
+	door_cooldown_until_ms = Time.get_ticks_msec() + 550
+
 
 func _setup_bezos_drone_encounter() -> void:
 	_clear_decor_patch(BEZOS_DRONE_TILE, 2, 2)
@@ -990,6 +1051,8 @@ func _process(delta: float) -> void:
 		kim_phone_encounter.process_frame(delta)
 	if red_tape_active and red_tape_encounter:
 		red_tape_encounter.process_frame(delta)
+	else:
+		_check_red_tape_dispenser()
 	if xi_pre_scene_active and Input.is_action_just_pressed("ui_accept"):
 		xi_pre_scene_encounter.request_skip()
 	if dialogue_manager:
@@ -2882,7 +2945,6 @@ func _build_save_snapshot() -> Dictionary:
 			"ai_override_lines": ai_override_lines.duplicate(),
 			"xi_pre_scene_seen": xi_pre_scene_seen,
 			"bezos_cinematic_seen": bezos_cinematic_seen,
-			"red_tape_active": red_tape_active,
 			"red_tape_submitted": red_tape_submitted,
 			"final_mission_active": final_mission_active,
 			"final_mission_done": final_mission_done,
@@ -2957,6 +3019,8 @@ func _apply_save_snapshot(snapshot: Dictionary) -> void:
 		putin_special_operation.stop()
 	if ufo_observation_problem:
 		ufo_observation_problem.stop()
+	if red_tape_encounter:
+		red_tape_encounter.stop()
 	hidden_bunker_exit_acknowledged = bool(story.get("hidden_bunker_exit_acknowledged", false))
 	hidden_bunker_ai_ack_pending = bool(story.get("hidden_bunker_ai_ack_pending", false))
 	hidden_bunker_ai_ack_active = false
@@ -2976,10 +3040,7 @@ func _apply_save_snapshot(snapshot: Dictionary) -> void:
 	if bool(story.get("bezos_cinematic_seen", false)):
 		bezos_encounter.set("bezos_cinematic_seen", true)
 		bezos_drone_encounter.remove_drone()
-	if bool(story.get("red_tape_active", false)):
-		red_tape_active = true
-	if bool(story.get("red_tape_submitted", false)):
-		red_tape_submitted = true
+	red_tape_submitted = bool(story.get("red_tape_submitted", false))
 
 	final_mission_active = bool(story.get("final_mission_active", false))
 	final_mission_done = bool(story.get("final_mission_done", false))
