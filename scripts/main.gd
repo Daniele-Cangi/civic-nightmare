@@ -21,6 +21,7 @@ const WORLD_LANDMARK_BUILDER_SCRIPT = preload("res://scripts/managers/world_land
 const AUTHORITY_WORLD_PATCH_BUILDER_SCRIPT = preload("res://scripts/managers/authority_world_patch_builder.gd")
 const UFO_ENCOUNTER_SCRIPT = preload("res://scripts/encounters/ufo_encounter.gd")
 const UFO_OBSERVATION_PROBLEM_SCRIPT = preload("res://scripts/encounters/ufo_observation_problem.gd")
+const RED_TAPE_ENCOUNTER_SCRIPT = preload("res://scripts/encounters/red_tape_encounter.gd")
 const CHARACTER_VISUAL_CATALOG = preload("res://scripts/data/character_visual_catalog.gd")
 const SAVE_MANAGER_SCRIPT = preload("res://scripts/managers/save_manager.gd")
 const START_MENU_SCRIPT = preload("res://scripts/sequences/start_menu.gd")
@@ -256,6 +257,13 @@ var putin_special_operation_active: bool:
 var final_mission_active: bool = false
 var final_mission_done: bool = false
 var final_mission_margin_text: String = ""
+
+# --- Red Tape optional encounter ---
+var red_tape_encounter: Node
+var red_tape_active: bool:
+	get:
+		return bool(red_tape_encounter.get("active")) if red_tape_encounter else false
+	var red_tape_submitted: bool = false
 var final_mission_choice: int = -1
 var final_mission_npc: StaticBody2D
 var final_mission_awaiting_input: bool = false
@@ -980,6 +988,8 @@ func _process(delta: float) -> void:
 	_process_ai_terminal(delta)
 	if kim_phone_encounter and bool(kim_phone_encounter.get("active")):
 		kim_phone_encounter.process_frame(delta)
+	if red_tape_active and red_tape_encounter:
+		red_tape_encounter.process_frame(delta)
 	if xi_pre_scene_active and Input.is_action_just_pressed("ui_accept"):
 		xi_pre_scene_encounter.request_skip()
 	if dialogue_manager:
@@ -2872,6 +2882,8 @@ func _build_save_snapshot() -> Dictionary:
 			"ai_override_lines": ai_override_lines.duplicate(),
 			"xi_pre_scene_seen": xi_pre_scene_seen,
 			"bezos_cinematic_seen": bezos_cinematic_seen,
+			"red_tape_active": red_tape_active,
+			"red_tape_submitted": red_tape_submitted,
 			"final_mission_active": final_mission_active,
 			"final_mission_done": final_mission_done,
 			"final_mission_margin_text": final_mission_margin_text,
@@ -2964,6 +2976,10 @@ func _apply_save_snapshot(snapshot: Dictionary) -> void:
 	if bool(story.get("bezos_cinematic_seen", false)):
 		bezos_encounter.set("bezos_cinematic_seen", true)
 		bezos_drone_encounter.remove_drone()
+	if bool(story.get("red_tape_active", false)):
+		red_tape_active = true
+	if bool(story.get("red_tape_submitted", false)):
+		red_tape_submitted = true
 
 	final_mission_active = bool(story.get("final_mission_active", false))
 	final_mission_done = bool(story.get("final_mission_done", false))
