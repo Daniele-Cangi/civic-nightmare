@@ -16,14 +16,15 @@
 </p>
 
 <p align="center">
-  <a href="#open-source-listings"><img alt="Civic Nightmare listed in 3 open source directories" src="https://img.shields.io/badge/LISTED_IN-3_OPEN_SOURCE_DIRECTORIES-8bd5ca?style=for-the-badge&logo=github&logoColor=111111"></a>
+  <a href="#open-source-listings"><img alt="Civic Nightmare listed in open source directories" src="https://img.shields.io/badge/LISTED_IN-OPEN_SOURCE_DIRECTORIES-8bd5ca?style=for-the-badge&logo=github&logoColor=111111"></a>
 </p>
 
 <p align="center" id="open-source-listings">
   <sub>
     <a href="https://github.com/OpenSourceVideoGames/list#rpg">OpenSourceVideoGames</a> ·
-    <a href="https://github.com/Trilarion/opensourcegames/blob/master/entries/civic_nightmare.md">OpenSourceGames</a> ·
-    <a href="https://github.com/up-for-grabs/up-for-grabs.net/blob/master/_data/projects/civic-nightmare.yml">Up for Grabs</a>
+    <a href="https://github.com/201flaviosilva-labs/Open-Source-Games">Open Source Games</a> ·
+    <a href="https://trilarion.github.io/opensourcegames/games/C.html">Open Source Game List (OSGL)</a> ·
+    <a href="https://github.com/up-for-grabs/up-for-grabs.net/blob/gh-pages/_data/projects/civic-nightmare.yml">Up for Grabs</a>
   </sub>
 </p>
 
