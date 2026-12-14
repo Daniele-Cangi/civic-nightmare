@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Self-Service Chancery interior blockout</title>
+  <desc id="desc">Top-down blockout plan of a civic service pavilion with a queue, a central kiosk, a back office, a stamp press, an express lane loop, a comment box shredder, and a staff door. A kiosk elevation and palette follow on the right.</desc>
+  <rect width="1400" height="1000" fill="#F7F3EA"/>
+
+  <g font-family="DejaVu Sans, Liberation Sans, sans-serif">
+    <text x="70" y="44" font-size="26" font-weight="700" letter-spacing="1" fill="#24221F">SELF-SERVICE CHANCERY</text>
+    <text x="70" y="66" font-size="13" fill="#6B665C">Interior proposal blockout / 608 x 544 gameplay canvas / original vector sketch</text>
+    <line x1="70" y1="82" x2="1330" y2="82" stroke="#24221F" stroke-width="1.5"/>
+  </g>
+
+  <!-- Plan -->
+  <g transform="translate(70,110) scale(1.35)">
+    <rect x="0" y="0" width="608" height="544" fill="#24221F"/>
+    <rect x="10" y="10" width="588" height="524" fill="#E4DCCB"/>
+
+    <!-- flooring texture -->
+    <g stroke="#D9D2C3" stroke-width="1">
+      <line x1="10" y1="70" x2="598" y2="70"/>
+      <line x1="10" y1="130" x2="598" y2="130"/>
+      <line x1="10" y1="470" x2="598" y2="470"/>
+      <line x1="10" y1="510" x2="598" y2="510"/>
+    </g>
+
+    <!-- back office -->
+    <rect x="168" y="44" width="304" height="146" fill="#DFE8D8" stroke="#24221F" stroke-width="3"/>
+    <g fill="#C9BBA2" stroke="#24221F" stroke-width="1.5">
+      <rect x="184" y="64" width="44" height="20"/>
+      <rect x="244" y="64" width="44" height="20"/>
+      <rect x="304" y="64" width="44" height="20"/>
+      <rect x="364" y="64" width="44" height="20"/>
+      <rect x="184" y="108" width="44" height="20"/>
+      <rect x="244" y="108" width="44" height="20"/>
+      <rect x="304" y="108" width="44" height="20"/>
+      <rect x="364" y="108" width="44" height="20"/>
+    </g>
+    <g fill="#A9BE9A" stroke="#24221F" stroke-width="1.5">
+      <circle cx="206" cy="94" r="5"/>
+      <circle cx="266" cy="94" r="5"/>
+      <circle cx="326" cy="94" r="5"/>
+      <circle cx="386" cy="94" r="5"/>
+      <circle cx="206" cy="138" r="5"/>
+      <circle cx="266" cy="138" r="5"/>
+      <circle cx="326" cy="138" r="5"/>
+      <circle cx="386" cy="138" r="5"/>
+    </g>
+    <!-- filing wall -->
+    <g stroke="#24221F" stroke-width="1.5">
+      <line x1="180" y1="50" x2="180" y2="58"/><line x1="192" y1="50" x2="192" y2="58"/>
+      <line x1="204" y1="50" x2="204" y2="58"/><line x1="216" y1="50" x2="216" y2="58"/>
+      <line x1="228" y1="50" x2="228" y2="58"/><line x1="240" y1="50" x2="240" y2="58"/>
+      <line x1="252" y1="50" x2="252" y2="58"/><line x1="264" y1="50" x2="264" y2="58"/>
+      <line x1="276" y1="50" x2="276" y2="58"/><line x1="288" y1="50" x2="288" y2="58"/>
+      <line x1="300" y1="50" x2="300" y2="58"/><line x1="312" y1="50" x2="312" y2="58"/>
+      <line x1="324" y1="50" x2="324" y2="58"/><line x1="336" y1="50" x2="336" y2="58"/>
+      <line x1="348" y1="50" x2="348" y2="58"/><line x1="360" y1="50" x2="360" y2="58"/>
+    </g>
+    <!-- stamp press -->
+    <rect x="396" y="58" width="44" height="34" fill="#8A8F8C" stroke="#24221F" stroke-width="2"/>
+    <line x1="418" y1="58" x2="432" y2="36" stroke="#24221F" stroke-width="3"/>
+    <g stroke="#24221F" stroke-width="1.5">
+      <line x1="400" y1="98" x2="436" y2="98"/>
+      <line x1="402" y1="102" x2="434" y2="102"/>
+      <line x1="401" y1="106" x2="435" y2="106"/>
+    </g>
+    <!-- back-office window -->
+    <line x1="186" y1="187" x2="454" y2="187" stroke="#6B7F6A" stroke-width="3"/>
+    <line x1="186" y1="193" x2="454" y2="193" stroke="#6B7F6A" stroke-width="3"/>
+    <!-- next-window shutters -->
+    <g stroke="#24221F" stroke-width="2">
+      <line x1="200" y1="193" x2="200" y2="200"/>
+      <line x1="224" y1="193" x2="224" y2="200"/>
+      <line x1="248" y1="193" x2="248" y2="200"/>
+      <line x1="272" y1="193" x2="272" y2="200"/>
+      <line x1="296" y1="193" x2="296" y2="200"/>
+      <line x1="320" y1="193" x2="320" y2="200"/>
+      <line x1="344" y1="193" x2="344" y2="200"/>
+      <line x1="368" y1="193" x2="368" y2="200"/>
+      <line x1="392" y1="193" x2="392" y2="200"/>
+      <line x1="416" y1="193" x2="416" y2="200"/>
+      <line x1="440" y1="193" x2="440" y2="200"/>
+    </g>
+
+    <!-- number board -->
+    <rect x="168" y="12" width="272" height="24" fill="#24221F"/>
+    <text x="176" y="28" font-family="DejaVu Sans Mono, monospace" font-size="8" letter-spacing="1" fill="#C43A2E">NOW SERVING</text>
+    <text x="410" y="32" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#C43A2E">1</text>
+    <!-- tracking camera -->
+    <rect x="296" y="2" width="16" height="8" fill="#24221F"/>
+    <circle cx="304" cy="10" r="2.5" fill="#9AA3A6"/>
+
+    <!-- queue rails -->
+    <path d="M 306 515 L 306 470 L 120 470 L 120 434 L 280 434 L 280 398 L 120 398 L 120 362 L 280 362 L 280 326 L 150 326 L 150 300 L 306 300"
+          fill="none" stroke="#2E4E7E" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#E4DCCB" stroke="#2E4E7E" stroke-width="2">
+      <circle cx="306" cy="515" r="3.5"/>
+      <circle cx="306" cy="470" r="3.5"/>
+      <circle cx="120" cy="470" r="3.5"/>
+      <circle cx="120" cy="434" r="3.5"/>
+      <circle cx="280" cy="434" r="3.5"/>
+      <circle cx="280" cy="398" r="3.5"/>
+      <circle cx="120" cy="398" r="3.5"/>
+      <circle cx="120" cy="362" r="3.5"/>
+      <circle cx="280" cy="362" r="3.5"/>
+      <circle cx="280" cy="326" r="3.5"/>
+      <circle cx="150" cy="326" r="3.5"/>
+      <circle cx="150" cy="300" r="3.5"/>
+    </g>
+
+    <!-- kiosk -->
+    <rect x="272" y="226" width="68" height="48" rx="5" fill="#F6F2E8" stroke="#24221F" stroke-width="3"/>
+    <rect x="282" y="234" width="48" height="16" rx="2" fill="#2E4E7E"/>
+    <line x1="286" y1="239" x2="326" y2="239" stroke="#EAF3E6" stroke-width="1.5"/>
+    <line x1="286" y1="244" x2="316" y2="244" stroke="#EAF3E6" stroke-width="1.5"/>
+    <rect x="296" y="272" width="20" height="8" fill="#C9BBA2" stroke="#24221F" stroke-width="1.5"/>
+    <g stroke="#24221F" stroke-width="1">
+      <line x1="300" y1="273" x2="300" y2="279"/>
+      <line x1="304" y1="273" x2="304" y2="279"/>
+      <line x1="308" y1="273" x2="308" y2="279"/>
+      <line x1="312" y1="273" x2="312" y2="279"/>
+    </g>
+
+    <!-- ticket dispenser -->
+    <rect x="238" y="462" width="28" height="36" rx="3" fill="#9AA3A6" stroke="#24221F" stroke-width="2"/>
+    <rect x="244" y="468" width="16" height="8" fill="#2E4E7E"/>
+    <circle cx="252" cy="486" r="3" fill="#C43A2E"/>
+
+    <!-- forms vending machine -->
+    <rect x="20" y="268" width="36" height="68" rx="2" fill="#C9BBA2" stroke="#24221F" stroke-width="2"/>
+    <g fill="#EAF3E6" stroke="#24221F" stroke-width="1">
+      <rect x="26" y="276" width="24" height="8"/>
+      <rect x="26" y="290" width="24" height="8"/>
+      <rect x="26" y="304" width="24" height="8"/>
+      <rect x="26" y="318" width="24" height="8"/>
+    </g>
+
+    <!-- comment box and pneumatic tube -->
+    <path d="M 558 466 L 558 200 L 454 200 L 454 193" fill="none" stroke="#D6A24A" stroke-width="3" stroke-dasharray="6 4"/>
+    <rect x="540" y="430" width="36" height="48" rx="2" fill="#8A8F8C" stroke="#24221F" stroke-width="2"/>
+    <line x1="546" y1="442" x2="570" y2="442" stroke="#24221F" stroke-width="2"/>
+    <g fill="#F3EFE3" stroke="#24221F" stroke-width="1">
+      <rect x="548" y="450" width="8" height="12"/>
+      <rect x="558" y="454" width="8" height="10"/>
+      <rect x="552" y="462" width="8" height="8"/>
+    </g>
+
+    <!-- express lane loop -->
+    <rect x="460" y="280" width="92" height="130" rx="46" fill="none" stroke="#D6A24A" stroke-width="4" stroke-dasharray="10 5"/>
+    <rect x="476" y="300" width="60" height="90" rx="30" fill="#EFE6CF" opacity="0.6"/>
+    <polygon points="506,304 500,316 512,316" fill="#D6A24A"/>
+    <polygon points="506,386 500,374 512,374" fill="#D6A24A"/>
+    <text x="506" y="348" font-family="DejaVu Sans, sans-serif" font-size="7" letter-spacing="1" text-anchor="middle" fill="#8A6D2F">EXPRESS</text>
+
+    <!-- entrance -->
+    <rect x="282" y="530" width="48" height="14" fill="#E4DCCB"/>
+    <circle cx="306" cy="544" r="16" fill="none" stroke="#24221F" stroke-width="3"/>
+    <line x1="294" y1="532" x2="318" y2="556" stroke="#24221F" stroke-width="2"/>
+    <line x1="318" y1="532" x2="294" y2="556" stroke="#24221F" stroke-width="2"/>
+
+    <!-- staff door -->
+    <rect x="516" y="0" width="40" height="12" fill="#E4DCCB"/>
+    <path d="M 556 10 A 44 44 0 0 0 516 54" fill="none" stroke="#24221F" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- numbered markers -->
+    <g font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+      <g stroke="#24221F" stroke-width="1.2">
+        <line x1="272" y1="480" x2="266" y2="480"/>
+        <line x1="452" y1="24" x2="440" y2="24"/>
+        <line x1="354" y1="248" x2="340" y2="248"/>
+        <line x1="154" y1="216" x2="184" y2="198"/>
+        <line x1="446" y1="70" x2="440" y2="72"/>
+        <line x1="564" y1="340" x2="552" y2="340"/>
+        <line x1="38" y1="352" x2="38" y2="336"/>
+        <line x1="558" y1="492" x2="558" y2="478"/>
+        <line x1="492" y1="206" x2="440" y2="194"/>
+        <line x1="566" y1="30" x2="550" y2="12"/>
+      </g>
+      <g fill="#C43A2E" stroke="#F7F3EA" stroke-width="2">
+        <circle cx="280" cy="480" r="8"/>
+        <circle cx="460" cy="24" r="8"/>
+        <circle cx="362" cy="248" r="8"/>
+        <circle cx="146" cy="216" r="8"/>
+        <circle cx="454" cy="70" r="8"/>
+        <circle cx="572" cy="340" r="8"/>
+        <circle cx="38" cy="360" r="8"/>
+        <circle cx="558" cy="500" r="8"/>
+        <circle cx="500" cy="206" r="8"/>
+        <circle cx="574" cy="30" r="8"/>
+      </g>
+      <g fill="#FFFFFF" stroke="none">
+        <text x="280" y="484">1</text>
+        <text x="460" y="28">2</text>
+        <text x="362" y="252">3</text>
+        <text x="146" y="220">4</text>
+        <text x="454" y="74">5</text>
+        <text x="572" y="344">6</text>
+        <text x="38" y="364">7</text>
+        <text x="558" y="504">8</text>
+        <text x="500" y="210">9</text>
+        <text x="574" y="34">10</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- scale -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="11" fill="#6B665C">
+    <line x1="70" y1="872" x2="205" y2="872" stroke="#24221F" stroke-width="2"/>
+    <line x1="70" y1="866" x2="70" y2="878" stroke="#24221F" stroke-width="2"/>
+    <line x1="205" y1="866" x2="205" y2="878" stroke="#24221F" stroke-width="2"/>
+    <text x="215" y="876">100 gameplay px</text>
+    <text x="70" y="900">Blockout plan. Walls, furniture, and rails are collision candidates; the brass line is the paper route.</text>
+  </g>
+
+  <!-- legend -->
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="960" y="120" font-size="15" font-weight="700" letter-spacing="1" fill="#24221F">FOCAL POINTS</text>
+    <g font-size="12" fill="#24221F">
+      <g fill="#C43A2E">
+        <circle cx="972" cy="150" r="9"/><circle cx="972" cy="176" r="9"/><circle cx="972" cy="202" r="9"/>
+        <circle cx="972" cy="228" r="9"/><circle cx="972" cy="254" r="9"/><circle cx="972" cy="280" r="9"/>
+        <circle cx="972" cy="306" r="9"/><circle cx="972" cy="332" r="9"/><circle cx="972" cy="358" r="9"/>
+        <circle cx="972" cy="384" r="9"/>
+      </g>
+      <g fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">
+        <text x="972" y="154">1</text><text x="972" y="180">2</text><text x="972" y="206">3</text>
+        <text x="972" y="232">4</text><text x="972" y="258">5</text><text x="972" y="284">6</text>
+        <text x="972" y="310">7</text><text x="972" y="336">8</text><text x="972" y="362">9</text>
+        <text x="972" y="388">10</text>
+      </g>
+      <g fill="#24221F">
+        <text x="990" y="154">Entrance and ticket dispenser</text>
+        <text x="990" y="180">Tracking number board</text>
+        <text x="990" y="206">Central kiosk (puppet desk)</text>
+        <text x="990" y="232">Back-office window</text>
+        <text x="990" y="258">Queue-driven stamp press</text>
+        <text x="990" y="284">Express lane (a loop)</text>
+        <text x="990" y="310">Forms vending machine</text>
+        <text x="990" y="336">Comment box shredder</text>
+        <text x="990" y="362">Next-window shutters</text>
+        <text x="990" y="388">Staff door (final beat)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- kiosk elevation -->
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="960" y="440" font-size="15" font-weight="700" letter-spacing="1" fill="#24221F">KIOSK ELEVATION</text>
+    <polygon points="1170,462 1100,540 1240,540" fill="#F2D9A0" opacity="0.22"/>
+    <rect x="1160" y="452" width="20" height="10" fill="#24221F"/>
+    <line x1="960" y1="690" x2="1340" y2="690" stroke="#24221F" stroke-width="2"/>
+    <ellipse cx="1170" cy="690" rx="100" ry="8" fill="#000000" opacity="0.08"/>
+    <rect x="1084" y="622" width="172" height="68" fill="#E8E1D2" stroke="#24221F" stroke-width="3"/>
+    <rect x="1100" y="540" width="140" height="52" rx="4" fill="#2E4E7E" stroke="#24221F" stroke-width="3"/>
+    <line x1="1112" y1="552" x2="1228" y2="552" stroke="#EAF3E6" stroke-width="2"/>
+    <line x1="1112" y1="562" x2="1216" y2="562" stroke="#EAF3E6" stroke-width="2"/>
+    <line x1="1112" y1="572" x2="1220" y2="572" stroke="#EAF3E6" stroke-width="2"/>
+    <ellipse cx="1170" cy="612" rx="18" ry="7" fill="#C9A27F"/>
+    <g fill="#C9A27F">
+      <rect x="1152" y="596" width="6" height="16" rx="2"/>
+      <rect x="1161" y="596" width="6" height="16" rx="2"/>
+      <rect x="1170" y="596" width="6" height="16" rx="2"/>
+      <rect x="1179" y="596" width="6" height="16" rx="2"/>
+    </g>
+    <rect x="1100" y="596" width="140" height="26" fill="#5A5F5E" opacity="0.55" stroke="#24221F" stroke-width="2"/>
+    <rect x="1234" y="632" width="20" height="14" fill="#24221F"/>
+    <line x1="980" y1="690" x2="1060" y2="690" stroke="#2E4E7E" stroke-width="4"/>
+    <circle cx="1020" cy="690" r="4" fill="#2E4E7E"/>
+    <g font-size="11" fill="#24221F">
+      <line x1="1250" y1="466" x2="1182" y2="468" stroke="#24221F" stroke-width="1"/>
+      <text x="1256" y="470">ceremonial spot</text>
+      <line x1="1250" y1="560" x2="1242" y2="560" stroke="#24221F" stroke-width="1"/>
+      <text x="1256" y="564">kiosk screen</text>
+      <line x1="1250" y1="604" x2="1242" y2="606" stroke="#24221F" stroke-width="1"/>
+      <text x="1256" y="608">smoked glass</text>
+      <text x="1092" y="616" text-anchor="end">clerk's hand</text>
+      <line x1="1096" y1="612" x2="1150" y2="612" stroke="#24221F" stroke-width="1"/>
+      <line x1="1250" y1="648" x2="1236" y2="640" stroke="#24221F" stroke-width="1"/>
+      <text x="1256" y="652">service hatch</text>
+      <line x1="1250" y1="674" x2="1256" y2="664" stroke="#24221F" stroke-width="1"/>
+      <text x="1256" y="678">stone plinth</text>
+      <text x="980" y="710">queue rail</text>
+    </g>
+  </g>
+
+  <!-- palette -->
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="960" y="742" font-size="15" font-weight="700" letter-spacing="1" fill="#24221F">PALETTE</text>
+    <g font-size="11" fill="#24221F">
+      <g>
+        <rect x="960" y="758" width="24" height="20" fill="#D9D2C3" stroke="#24221F" stroke-width="1"/>
+        <text x="990" y="772">#D9D2C3 terrazzo</text>
+        <rect x="1150" y="758" width="24" height="20" fill="#C9BBA2" stroke="#24221F" stroke-width="1"/>
+        <text x="1180" y="772">#C9BBA2 laminate</text>
+      </g>
+      <g>
+        <rect x="960" y="790" width="24" height="20" fill="#466A63" stroke="#24221F" stroke-width="1"/>
+        <text x="990" y="804">#466A63 partition</text>
+        <rect x="1150" y="790" width="24" height="20" fill="#2E4E7E" stroke="#24221F" stroke-width="1"/>
+        <text x="1180" y="804">#2E4E7E safety blue</text>
+      </g>
+      <g>
+        <rect x="960" y="822" width="24" height="20" fill="#EAF3E6" stroke="#24221F" stroke-width="1"/>
+        <text x="990" y="836">#EAF3E6 fluorescent</text>
+        <rect x="1150" y="822" width="24" height="20" fill="#A9BE9A" stroke="#24221F" stroke-width="1"/>
+        <text x="1180" y="836">#A9BE9A back office</text>
+      </g>
+      <g>
+        <rect x="960" y="854" width="24" height="20" fill="#D6A24A" stroke="#24221F" stroke-width="1"/>
+        <text x="990" y="868">#D6A24A brass</text>
+        <rect x="1150" y="854" width="24" height="20" fill="#C43A2E" stroke="#24221F" stroke-width="1"/>
+        <text x="1180" y="868">#C43A2E LED red</text>
+      </g>
+      <g>
+        <rect x="960" y="886" width="24" height="20" fill="#24221F"/>
+        <text x="990" y="900">#24221F ink</text>
+      </g>
+    </g>
+    <text x="960" y="944" font-size="11" fill="#6B665C">Original vector blockout. Not a runtime asset.</text>
+  </g>
+</svg>

@@ -29,6 +29,7 @@ const DOSSIER_MANAGER_SCRIPT = preload("res://scripts/managers/dossier_manager.g
 const ADMINISTRATIVE_HOLD_SCRIPT = preload("res://scripts/sequences/administrative_hold.gd")
 const TOUCH_CONTROL_LAYER_SCRIPT = preload("res://scripts/managers/touch_control_layer.gd")
 const SOUTHERN_ANNEX_SCENE = preload("res://scenes/areas/southern_annex.tscn")
+const SELF_SERVICE_CHANCERY_SCRIPT = preload("res://scripts/areas/self_service_chancery.gd")
 
 const WORLD_DISTRICT_PLATE_PATH := "res://assets/backgrounds/world_district_plate_v3.png"
 
@@ -312,6 +313,8 @@ const INDOOR_CAMERA_MAX_VERTICAL_OFFSET := 80.0
 const SOUTHERN_ANNEX_GATE_TILE := Vector2i(0, 32)
 const SOUTHERN_ANNEX_WORLD_OFFSET := Vector2(4096.0, 0.0)
 const RED_TAPE_DISPENSER_TILE := Vector2i(2, 1)
+const SELF_SERVICE_CHANCERY_TILE := Vector2i(-5, 1)
+const SELF_SERVICE_CHANCERY_WORLD_OFFSET := Vector2(4400.0, 2320.0)
 const UFO_TILE := Vector2i(30, -6)
 const UFO_FLOAT_OFFSET := Vector2(0, -24)
 const BEZOS_DRONE_TILE := Vector2i(24, 10)
@@ -521,6 +524,7 @@ func _ready() -> void:
 		GREAT_WALL_APPROACH_TILE
 	)
 	_setup_southern_annex()
+	_setup_self_service_chancery()
 	world_landmark_builder.create_southern_annex_gate(SOUTHERN_ANNEX_GATE_TILE)
 	_setup_red_tape_encounter()
 	_setup_ufo_encounter()
@@ -569,6 +573,57 @@ func _setup_southern_annex() -> void:
 		0.0,
 		float((SOUTHERN_ANNEX_GATE_TILE.y - 4) * 32)
 	)
+
+func _setup_self_service_chancery() -> void:
+	_clear_decor_patch(SELF_SERVICE_CHANCERY_TILE, 2, 2)
+	var chancery := SELF_SERVICE_CHANCERY_SCRIPT.new()
+	chancery.name = "SelfServiceChancery"
+	chancery.position = SELF_SERVICE_CHANCERY_WORLD_OFFSET
+	add_child(chancery)
+	room_manager.register_room_instance("self_service_chancery", chancery)
+	room_manager.world_spawn_points["self_service_chancery_exterior"] = _tile_to_actor_position(
+		SELF_SERVICE_CHANCERY_TILE + Vector2i(0, 2)
+	)
+	room_manager.create_world_doorway(
+		"SelfServiceChanceryDoor",
+		SELF_SERVICE_CHANCERY_TILE,
+		"self_service_chancery",
+		"EntryMarker"
+	)
+	var door_node := entities_layer.get_node_or_null("SelfServiceChanceryDoor")
+	if door_node:
+		door_node.set("prompt_name", "Enter Self-Service Chancery")
+	var pavilion := Node2D.new()
+	pavilion.name = "SelfServiceChanceryPavilion"
+	pavilion.position = _tile_to_body_position(SELF_SERVICE_CHANCERY_TILE)
+	pavilion.z_index = 1
+	entities_layer.add_child(pavilion)
+	var base := Polygon2D.new()
+	base.color = Color("#466A63")
+	base.polygon = PackedVector2Array([
+		Vector2(-32, -40), Vector2(32, -40), Vector2(32, -4), Vector2(-32, -4)
+	])
+	pavilion.add_child(base)
+	var roof := Polygon2D.new()
+	roof.color = Color("#D6A24A")
+	roof.polygon = PackedVector2Array([
+		Vector2(-36, -44), Vector2(36, -44), Vector2(36, -38), Vector2(-36, -38)
+	])
+	pavilion.add_child(roof)
+	var mat := Polygon2D.new()
+	mat.color = Color("#2E4E7E")
+	mat.polygon = PackedVector2Array([
+		Vector2(-18, -4), Vector2(18, -4), Vector2(18, 12), Vector2(-18, 12)
+	])
+	pavilion.add_child(mat)
+	var plaque := Label.new()
+	plaque.text = "CHANCERY"
+	plaque.position = Vector2(-34, -34)
+	plaque.size = Vector2(68, 18)
+	plaque.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	plaque.add_theme_font_size_override("font_size", 9)
+	plaque.add_theme_color_override("font_color", Color("#EAF3E6"))
+	pavilion.add_child(plaque)
 
 
 func _setup_authority_world_patch_builder() -> void:
