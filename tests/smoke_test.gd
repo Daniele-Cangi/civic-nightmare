@@ -88,6 +88,7 @@ func _run() -> void:
 	_test_price_stability_pinball()
 	_test_putin_special_operation()
 	await _test_red_tape_encounter()
+	_test_self_service_chancery_room()
 	_test_ufo_observation_problem()
 	_test_authority_facades()
 	_test_authority_interiors()
@@ -845,7 +846,82 @@ func _run() -> void:
 		_check(not restored_shutter.visible and restored_shutter_shape.disabled, "Continue restores the cleared physical aid gate")
 		_check(hidden_bunker.get_node_or_null("AidGateClearedBeacon") == null, "the cleared gate no longer leaves a floating status marker")
 
+	# --- Self-Service Chancery integration (real use_door, camera, close-up raycast, save/restore, quest non-regression) ---
+	_check(registry.has("self_service_chancery"), "self_service_chancery room is registered")
+	var chancery_door: Area2D = game.get("entities_layer").get_node_or_null("SelfServiceChanceryDoor") as Area2D
+	_check(chancery_door != null, "SelfServiceChanceryDoor exists in world")
+	var chancery_room: Node2D = registry.get("self_service_chancery") as Node2D
+	if chancery_room != null and chancery_door != null:
+		var seeded_quest_before: Dictionary = quest_manager.get_save_data().duplicate(true)
+		var red_tape_before: bool = bool(game.get("red_tape_submitted"))
+		var chancery_player: CharacterBody2D = game.get("player") as CharacterBody2D
+
+		game.set("door_cooldown_until_ms", 0)
+		game.call("use_door", "self_service_chancery", "EntryMarker")
+		for _f in range(30):
+			if str(game.get("active_room_id")) == "self_service_chancery" and not bool(game.get("is_room_transition")):
+				break
+			await create_timer(0.03).timeout
+		_check(str(game.get("active_room_id")) == "self_service_chancery", "use_door enters self_service_chancery and sets active_room_id")
+
+		var cam_offset: Vector2 = game.call("_indoor_camera_offset", chancery_room)
+		var cam_center: Vector2 = chancery_player.global_position + cam_offset
+		var half_view_h: float = 720.0 / (2.0 * 2.05)
+		var entry_y: float = chancery_room.get_spawn_position("EntryMarker").y
+		var exit_y: float = (chancery_room.get("return_door") as Node2D).global_position.y
+		_check(
+			absf(entry_y - cam_center.y) < half_view_h and absf(exit_y - cam_center.y) < half_view_h,
+			"indoor camera keeps entering player and south exit visible in self_service_chancery"
+		)
+
+		var plinth_right_x: float = chancery_room.global_position.x - 182.0
+		var plinth_mid_y: float = chancery_room.global_position.y + 73.0
+		chancery_player.global_position = Vector2(plinth_right_x + 13.0, plinth_mid_y)
+		var chancery_ray: RayCast2D = chancery_player.get_node("InteractionRay") as RayCast2D
+		chancery_ray.target_position = Vector2(-40.0, 0.0)
+		await physics_frame
+		await physics_frame
+		chancery_player.call("_attempt_interaction")
+		var snap_after_ray: Dictionary = chancery_room.call("get_state_snapshot")
+		_check(bool(snap_after_ray["has_ticket"]), "close-up InteractionRay against kiosk plinth issues a ticket")
+		_check(str(snap_after_ray["current_ticket_number"]) == "042", "close-up InteractionRay issues ticket 042")
+
+		chancery_room.call("_on_express_lane_body_entered", chancery_player)
+		var snap_after_loop: Dictionary = chancery_room.call("get_state_snapshot")
+		_check(int(snap_after_loop["express_loops_completed"]) == 1, "express lane body_entered completes loop in main scene")
+		_check(
+			chancery_player.global_position.distance_to(chancery_room.get_spawn_position("DispenserReturnMarker")) < 1.0,
+			"express lane returns player to dispenser marker in main scene"
+		)
+
+		chancery_player.global_position = Vector2(plinth_right_x + 13.0, plinth_mid_y)
+		chancery_ray.target_position = Vector2(-40.0, 0.0)
+		await physics_frame
+		chancery_player.call("_attempt_interaction")
+		var full_snapshot: Dictionary = game.call("_build_save_snapshot")
+		var saved_rooms_dict: Dictionary = full_snapshot.get("rooms", {})
+		_check(saved_rooms_dict.has("self_service_chancery"), "main save snapshot includes self_service_chancery state")
+
+		game.set("door_cooldown_until_ms", 0)
+		game.call("use_door", "world", "self_service_chancery_exterior")
+		for _f2 in range(30):
+			if str(game.get("active_room_id")) == "" and not bool(game.get("is_room_transition")):
+				break
+			await create_timer(0.03).timeout
+		_check(str(game.get("active_room_id")) == "", "use_door exits self_service_chancery back to world")
+
+		chancery_room.call("restore_save_data", {})
+		_check(not bool(chancery_room.call("get_state_snapshot")["has_ticket"]), "chancery state cleared before restore check")
+		game.call("_apply_save_snapshot", full_snapshot)
+		var restored_main_snap: Dictionary = chancery_room.call("get_state_snapshot")
+		_check(bool(restored_main_snap["has_ticket"]) and str(restored_main_snap["current_ticket_number"]) == "042-B", "main _apply_save_snapshot restores chancery ticket state")
+		_check(int(restored_main_snap["express_loops_completed"]) == 1, "main _apply_save_snapshot restores chancery loop count")
+
+		_check(quest_manager.get_save_data() == seeded_quest_before, "chancery loop makes no changes to seeded QuestManager state")
+		_check(bool(game.get("red_tape_submitted")) == red_tape_before, "chancery loop makes no changes to Form 447 state")
+
 	_finish()
+
 
 
 func _test_news_broadcast_sequence() -> void:
@@ -2197,3 +2273,56 @@ func _finish() -> void:
 	for failure in failures:
 		push_error("SMOKE_TEST_FAILED: %s" % failure)
 	quit(1)
+
+
+func _test_self_service_chancery_room() -> void:
+	var chancery_script = load("res://scripts/areas/self_service_chancery.gd")
+	_check(chancery_script != null, "self_service_chancery script loads")
+	if chancery_script == null:
+		return
+	var room: Node2D = chancery_script.new()
+	root.add_child(room)
+	_check(room.is_indoor(), "self-service chancery reports indoor")
+	_check(room.get_room_title() == "SELF-SERVICE CHANCERY", "self-service chancery has expected title")
+
+	_check(not room.try_express_lane(), "express lane requires a ticket before looping")
+	var snap_before: Dictionary = room.get_state_snapshot()
+	_check(int(snap_before["express_loops_completed"]) == 0, "express loop count starts at zero")
+
+	var ticket := str(room.take_ticket())
+	_check(ticket == "042", "first ticket issued is 042")
+	var snap_ticket: Dictionary = room.get_state_snapshot()
+	_check(bool(snap_ticket["has_ticket"]), "room records active ticket after dispenser interaction")
+
+	var mock_actor := CharacterBody2D.new()
+	mock_actor.add_to_group("player")
+	room.get_entity_container().add_child(mock_actor)
+	mock_actor.global_position = room.global_position + Vector2(188.0, -58.0)
+
+	_check(room.try_express_lane(mock_actor), "express lane accepts active ticket and loops player")
+	var snap_after: Dictionary = room.get_state_snapshot()
+	_check(not bool(snap_after["has_ticket"]), "ticket is consumed after express lane redirect")
+	_check(int(snap_after["express_loops_completed"]) == 1, "express loop counter increments after redirect")
+	var expected_dispenser_pos: Vector2 = room.get_spawn_position("DispenserReturnMarker")
+	_check(
+		mock_actor.global_position.distance_to(expected_dispenser_pos) < 1.0,
+		"express lane routes player back in front of the ticket dispenser"
+	)
+
+	var second_ticket := str(room.take_ticket())
+	_check(second_ticket == "042-B", "second ticket increments cleanly on repeat loop")
+	var window_msg := str(room.inspect_back_office_window())
+	_check(window_msg.find("042-B") != -1, "back office window references active ticket")
+
+	var saved_state: Dictionary = room.get_save_data()
+	var restored_room: Node2D = chancery_script.new()
+	root.add_child(restored_room)
+	restored_room.restore_save_data(saved_state)
+	var restored_snap: Dictionary = restored_room.get_state_snapshot()
+	_check(bool(restored_snap["has_ticket"]), "restored chancery preserves held ticket")
+	_check(str(restored_snap["current_ticket_number"]) == "042-B", "restored chancery preserves ticket sequence")
+	_check(int(restored_snap["tickets_taken"]) == 2, "restored chancery preserves tickets_taken")
+	_check(int(restored_snap["express_loops_completed"]) == 1, "restored chancery preserves express loop count")
+
+	restored_room.queue_free()
+	room.queue_free()
